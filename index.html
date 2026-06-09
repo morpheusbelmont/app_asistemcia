@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" 
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Sistema de Registro de Asistencia
+</title>
+
+
+<style>
+
+/* DISEÑO GENERAL */
+
+body{
+
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(
+135deg,#dff9fb,#c7ecee);
+
+padding:20px;
+
+}
+
+
+/* CONTENEDOR */
+
+.contenedor{
+
+max-width:1000px;
+margin:auto;
+background:white;
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:
+0px 0px 20px #999;
+
+}
+
+
+/* TITULOS */
+
+h1{
+
+text-align:center;
+
+color:#008c9e;
+
+}
+
+
+h2{
+
+color:#008c9e;
+
+}
+
+
+
+/* CREDITOS */
+
+.creditos{
+
+text-align:center;
+
+font-size:14px;
+
+color:#555;
+
+line-height:1.5;
+
+}
+
+
+
+/* FORMULARIO */
+
+label{
+
+font-weight:bold;
+
+margin-top:10px;
+
+display:block;
+
+}
+
+
+input,
+textarea,
+select{
+
+width:100%;
+
+padding:10px;
+
+margin-top:8px;
+
+border-radius:8px;
+
+border:1px solid #999;
+
+font-size:15px;
+
+box-sizing:border-box;
+
+}
+
+
+
+textarea{
+
+resize:none;
+
+}
+
+
+
+/* TABLA */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+
+th{
+
+background:#008c9e;
+
+color:white;
+
+padding:12px;
+
+}
+
+
+td{
+
+border:1px solid #ccc;
+
+padding:8px;
+
+}
+
+
+/* BOTONES */
+
+
+.botones{
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+
+button{
+
+
+padding:12px 25px;
+
+margin:8px;
+
+background:#008c9e;
+
+color:white;
+
+border:none;
+
+border-radius:12px;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+button:hover{
+
+background:#005f6b;
+
+transform:scale(1.05);
+
+}
+
+
+/* IMPRESIÓN */
+
+@media print{
+
+
+button{
+
+display:none;
+
+}
+
+
+body{
+
+background:white;
+
+}
+
+
+.contenedor{
+
+box-shadow:none;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor">
+
+
+<h1>
+Registro Digital de Asistencia Académica
+</h1>
+
+
+<p class="creditos">
+
+Desarrollado por:<br>
+
+<strong>
+Lic. Carlos Eduardo Sepúlveda Toro
+</strong>
+
+<br>
+
+Diseñador Gráfico y Desarrollador Multimedia
+
+<br>
+
+Especialista en Edumática
+
+</p>
+
+
+<hr>
+
+
+
+<label>
+Fecha de la clase:
+</label>
+
+<input 
+id="fecha"
+type="date">
+
+
+
+<label>
+Nombre de la asignatura:
+</label>
+
+<input 
+type="text"
+placeholder="Ejemplo: Diseño Digital, Ecodiseño, Multimedia">
+
+
+
+<label>
+Tema de la clase:
+</label>
+
+<input 
+type="text"
+placeholder="Ingrese el tema trabajado">
+
+
+
+<label>
+Observación general:
+</label>
+
+<textarea
+rows="4"
+placeholder="Escriba observaciones pedagógicas">
+</textarea>
+
+
+
+
+<h2>
+Registro de estudiantes
+</h2>
+
+
+
+<table id="tabla">
+
+
+<tr>
+
+<th>
+N°
+</th>
+
+<th>
+Nombre estudiante
+</th>
+
+<th>
+Asistencia
+</th>
+
+<th>
+Observación
+</th>
+
+
+</tr>
+
+
+</table>
+
+
+
+<div class="botones">
+
+
+<button onclick="agregar()">
+
++ Agregar estudiante
+
+</button>
+
+
+
+<button onclick="window.print()">
+
+Imprimir Registro
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+// ===========================
+// FECHA AUTOMÁTICA EDITABLE
+// ===========================
+
+
+let hoy = new Date();
+
+
+let año =
+hoy.getFullYear();
+
+
+let mes =
+String(
+hoy.getMonth()+1
+).padStart(2,'0');
+
+
+let dia =
+String(
+hoy.getDate()
+).padStart(2,'0');
+
+
+
+document.getElementById("fecha").value =
+`${año}-${mes}-${dia}`;
+
+
+
+
+
+
+// ===========================
+// REGISTRO DE ESTUDIANTES
+// ===========================
+
+
+let numero = 1;
+
+
+
+function agregar(){
+
+
+let tabla =
+document.getElementById("tabla");
+
+
+let fila =
+tabla.insertRow();
+
+
+
+fila.innerHTML = `
+
+
+<td>
+
+${numero}
+
+</td>
+
+
+<td>
+
+<input 
+type="text"
+placeholder="Nombre completo">
+
+</td>
+
+
+
+<td>
+
+
+<select>
+
+
+<option>
+
+Presente
+
+</option>
+
+
+<option>
+
+Ausente
+
+</option>
+
+
+
+<option>
+
+Tarde
+
+</option>
+
+
+</select>
+
+
+</td>
+
+
+
+
+<td>
+
+
+<input 
+type="text"
+placeholder="Observación">
+
+
+</td>
+
+
+`;
+
+
+
+numero++;
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+  </html>
